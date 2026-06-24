@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anniversary Surprise</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', Arial, sans-serif;
+  background:linear-gradient(135deg,#000000,#1a1200,#000000);
+  overflow-x:hidden;
+  color:white;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+.card{
+  max-width:500px;
+  width:100%;
+  background:rgba(8,8,8,0.96);
+  border-radius:30px;
+  padding:22px;
+  text-align:center;
+  border:1px solid #d4af37;
+  box-shadow:0 20px 60px rgba(212,175,55,.25);
+}
+
+.password-box,
+.content-box{
+  display:none;
+  opacity:0;
+  transform:scale(0.95);
+  transition:all .5s ease;
+}
+
+.password-box.active,
+.content-box.active{
+  display:block;
+  opacity:1;
+  transform:scale(1);
+}
+
+h1{
+  background:linear-gradient(90deg,#fff7c2,#ffd700,#ffffff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+p{
+  color:#f5e6b3;
+}
+
+input{
+  width:80%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #d4af37;
+  margin-top:10px;
+  text-align:center;
+  background:#111;
+  color:#fff;
+  outline:none;
+}
+
+button{
+  margin-top:15px;
+  padding:12px 22px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,#b8860b,#ffd700,#fff2a8);
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#error{
+  color:#ff6b6b;
+  margin-top:10px;
+}
+
+.main-photo{
+  width:100%;
+  max-height:75vh;
+  object-fit:contain;
+  border-radius:22px;
+  margin-top:15px;
+  border:3px solid #d4af37;
+  box-shadow:0 0 30px rgba(255,215,0,.35);
+  background:#000;
+}
+
+audio{
+  width:100%;
+  margin-top:18px;
+}
+
+.confetti{
+  position:fixed;
+  top:-10px;
+  font-size:18px;
+  animation:fall linear forwards;
+  pointer-events:none;
+  z-index:1;
+  opacity:.7;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+.sparkle{
+  position:fixed;
+  bottom:0;
+  width:5px;
+  height:5px;
+  background:#ffd700;
+  border-radius:50%;
+  opacity:.6;
+  animation:floatUp 5s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+
+.brand{
+  margin-top:18px;
+  font-size:13px;
+  color:#d8c58a;
+}
+
+.brand span{
+  color:#ffd700;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <div class="password-box active" id="passwordBox">
+      <h1>✨ Anniversary Surprise ✨</h1>
+      <p>Enter password to unlock</p>
+
+      <input type="password" id="passwordInput" placeholder="Enter password">
+      <br>
+
+      <button onclick="unlock()">Unlock</button>
+      <p id="error"></p>
+    </div>
+
+    <div class="content-box" id="contentBox">
+      <h1>Happy Anniversary 💍</h1>
+
+      <img src="photo.jpg" alt="Anniversary Photo" class="main-photo">
+
+      <audio id="voiceNote" controls>
+        <source src="voice-note.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+
+      <div class="brand">
+        Created by <span>Limitless Graphics by Thea</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const correctPassword = "Foreverandalways0626";
+const items = ["🖤","💛","✨","🤍","💫"];
+
+function createConfetti(){
+  const el = document.createElement("div");
+  el.className = "confetti";
+  el.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+  if(Math.random() < 0.5){
+    el.style.left = (Math.random() * 20) + "vw";
+  } else {
+    el.style.left = (80 + Math.random() * 20) + "vw";
+  }
+
+  el.style.animationDuration = (4 + Math.random() * 2) + "s";
+  el.style.fontSize = (14 + Math.random() * 14) + "px";
+
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
+}
+
+function createSparkle(){
+  const el = document.createElement("div");
+  el.className = "sparkle";
+
+  if(Math.random() < 0.5){
+    el.style.left = (Math.random() * 22) + "vw";
+  } else {
+    el.style.left = (78 + Math.random() * 22) + "vw";
+  }
+
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+setInterval(createConfetti, 400);
+setInterval(createSparkle, 300);
+
+function unlock(){
+  const input = document.getElementById("passwordInput").value;
+  const error = document.getElementById("error");
+
+  if(input === correctPassword){
+    document.getElementById("passwordBox").classList.remove("active");
+    document.getElementById("passwordBox").style.display = "none";
+
+    document.getElementById("contentBox").classList.add("active");
+
+    const audio = document.getElementById("voiceNote");
+    audio.currentTime = 0;
+
+    audio.play().catch(() => {
+      error.innerText = "Tap the audio play button if it does not start automatically.";
+    });
+
+  } else {
+    error.innerText = "Wrong password";
+  }
+}
+
+document.getElementById("passwordInput").addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    unlock();
+  }
+});
+</script>
+
+</body>
+</html>
